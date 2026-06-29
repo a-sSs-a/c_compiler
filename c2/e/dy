@@ -1,0 +1,50 @@
+
+#ifndef _DYNAMIC_ARRAY_H_
+#define _DYNAMIC_ARRAY_H_
+
+#define ARRAY_CAPACITY_DEFAULT 8
+
+#include <stdlib.h>
+#include <string.h>
+#include <stdint.h>
+
+
+typedef struct {
+    void *data;
+    int count;
+    int capacity;
+}Array_Header;
+
+#define array_count(array) ((Array_Header*)((uint8_t*)(array)  - sizeof(Array_Header)))->count\
+
+#define create_array(array, cap)\
+    do {\
+        Array_Header header = {0};\
+        header.capacity = cap ;\
+        int array_size = header.capacity  * sizeof((*array)[0]);\
+        header.data = malloc(array_size + sizeof(Array_Header));\
+        memset(header.data, 0, array_size + sizeof(Array_Header));\
+        memcpy(header.data, &header, sizeof(Array_Header));\
+        (*array) = (void*)((uint8_t*)header.data + sizeof(Array_Header));\
+    } while (0);
+
+
+#define array_append(array, item)\
+    do {\
+        if ((*array) == 0) {\
+            create_array(array, ARRAY_CAPACITY_DEFAULT);\
+        }\
+        Array_Header *header = (void*)((uint8_t*)((*array))  - sizeof(Array_Header));\
+        if (header->count == header->capacity) {\
+            header->capacity *= 2;\
+            int new_size =  header->capacity * sizeof((*array)[0]) + sizeof(Array_Header);\
+            header->data = realloc(header->data, new_size);\
+            (*array) = (void*)((uint8_t*)header->data + sizeof(Array_Header));\
+            header = (void*)((uint8_t*)((*array))  - sizeof(Array_Header));\
+        }\
+        (*array)[header->count] = item;\
+        header->count += 1;\
+    }while(0);
+
+
+#endif // _DYNAMIC_ARRAY_H_
