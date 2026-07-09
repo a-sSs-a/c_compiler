@@ -1,7 +1,7 @@
 #ifndef _PARSE_H_
 #define _PARSE_H_
 
-#include "string_view.h"
+#include "string.h"
 #include "lex.h"
 
 typedef enum {

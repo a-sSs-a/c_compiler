@@ -1,5 +1,5 @@
-#ifndef _STRING_VIEW_H_
-#define _STRING_VIEW_H_
+#ifndef _STRING_H_
+#define _STRING_H_
 
 #define SV_FMT "%.*s"
 #define SV_ARG(x) x.count,x.data

@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include "code_gen.h"
 #include "parse.h"
-#include "string_view.h"
+#include "string.h"
 #include "dynamic_array.h"
 
 

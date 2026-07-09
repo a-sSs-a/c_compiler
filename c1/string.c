@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <ctype.h>
-#include "string_view.h"
+#include "string.h"
 
 int sv_strcmp_raw(String_View  sv, char *s)
 {

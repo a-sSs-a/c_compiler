@@ -1,24 +1,27 @@
 #ifndef _PARSE_H_
 #define _PARSE_H_
 
-#include "string_view.h"
+#include "string.h"
 #include "lex.h"
+#include "arena.h"
 
-typedef enum {
+enum(Parse_Type) {
     PARSE_TYPE_ERROR,
     PARSE_TYPE_PROGRAM,
     PARSE_TYPE_FUNCTION,
 
     PARSE_TYPE_STATEMENT_RETURN,
     PARSE_TYPE_EXPRESSION_OPERAND,
+    PARSE_TYPE_EXPRESSION_UNOP_NEGATE,
+    PARSE_TYPE_EXPRESSION_UNOP_BITWISE,
+
     PARSE_TYPE_OPERAND_INT,
-}Parse_Type;
+};
 
 
 
 
-typedef struct Parse_Node Parse_Node;
-struct Parse_Node {
+struct(Parse_Node) {
     Parse_Type type;
     union {
         struct {
@@ -26,8 +29,8 @@ struct Parse_Node {
         }program;
 
         struct {
-            String_View name;
-            String_View return_value;
+            String name;
+            String return_value_name;
             Parse_Node *statements;
         }function;
 
@@ -45,7 +48,7 @@ struct Parse_Node {
             };
             struct {
                 Parse_Type type;
-                String_View identifier;
+                String identifier;
                 union {
                     int int_value;
                 };
@@ -55,7 +58,7 @@ struct Parse_Node {
     };
 };
 
-Parse_Node *parse_tokens(Token *tokens) ;
+Parse_Node *parse_tokens(Arena *arena, Token *tokens) ;
 void print_parse_nodes(Parse_Node *nodes);
 #endif // _PARSE_H_
 

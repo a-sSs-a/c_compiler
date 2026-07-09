@@ -1,5 +1,5 @@
-#ifndef _STRING_VIEW_H_
-#define _STRING_VIEW_H_
+#ifndef _STRING_H_
+#define _STRING_H_
 
 #define SV_FMT "%.*s"
 #define SV_ARG(x) x.count,x.data
@@ -27,5 +27,7 @@ String_View sv_join_raw_sv(char *raw, String_View s1);
 char*       sv_create_raw(String_View sv) ;
 String_View sv_create_from_raw(char *raw) ;
 int         sv_strcmp_raw(String_View sv , char *s);
-#endif // _STRING_VIEW_H_
+String_View sv_create_from_int(int x);
+
+#endif // _STRING_H_
 

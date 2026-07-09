@@ -99,9 +99,9 @@ PARSE_TYPE_STATEMENT_RETURN	./parse.h	/^    PARSE_TYPE_STATEMENT_RETURN,$/;"	e	e
 Parse_Node	./parse.h	/^struct Parse_Node {$/;"	s
 Parse_Node	./parse.h	/^typedef struct Parse_Node Parse_Node;$/;"	t	typeref:struct:Parse_Node
 Parse_Type	./parse.h	/^}Parse_Type;$/;"	t	typeref:enum:__anond89d94930103
-SV_ARG	./string_view.h	/^#define SV_ARG(/;"	d
-SV_FMT	./string_view.h	/^#define SV_FMT /;"	d
-String_View	./string_view.h	/^}String_View;$/;"	t	typeref:struct:__anon7a133c890108
+SV_ARG	./string.h	/^#define SV_ARG(/;"	d
+SV_FMT	./string.h	/^#define SV_FMT /;"	d
+String_View	./string.h	/^}String_View;$/;"	t	typeref:struct:__anon7a133c890108
 TOKEN_TYPE_CLOSE_BRACKET	./lex.h	/^    TOKEN_TYPE_CLOSE_BRACKET,$/;"	e	enum:__anon4e34bb210103
 TOKEN_TYPE_CLOSE_PAREN	./lex.h	/^    TOKEN_TYPE_CLOSE_PAREN,$/;"	e	enum:__anon4e34bb210103
 TOKEN_TYPE_ERROR	./lex.h	/^    TOKEN_TYPE_ERROR,$/;"	e	enum:__anon4e34bb210103
@@ -117,7 +117,7 @@ _CODE_GEN_H_	./code_gen.h	/^#define _CODE_GEN_H_$/;"	d
 _DYNAMIC_ARRAY_H_	./dynamic_array.h	/^#define _DYNAMIC_ARRAY_H_$/;"	d
 _LEX_H_	./lex.h	/^#define _LEX_H_$/;"	d
 _PARSE_H_	./parse.h	/^#define _PARSE_H_$/;"	d
-_STRING_VIEW_H_	./string_view.h	/^#define _STRING_VIEW_H_$/;"	d
+_STRING_VIEW_H_	./string.h	/^#define _STRING_VIEW_H_$/;"	d
 __anon3ffa3e4c0103	./code_gen.h	/^typedef enum {$/;"	g
 __anon3ffa3e4c020a	./code_gen.h	/^    union {$/;"	u	struct:Assembly_Node
 __anon3ffa3e4c0308	./code_gen.h	/^        struct {$/;"	s	union:Assembly_Node::__anon3ffa3e4c020a
@@ -125,7 +125,7 @@ __anon3ffa3e4c0408	./code_gen.h	/^        struct {$/;"	s	union:Assembly_Node::__
 __anon3ffa3e4c0508	./code_gen.h	/^        struct {$/;"	s	union:Assembly_Node::__anon3ffa3e4c020a
 __anon4e34bb210103	./lex.h	/^typedef enum {$/;"	g
 __anon4e34bb210208	./lex.h	/^typedef struct {$/;"	s
-__anon7a133c890108	./string_view.h	/^typedef struct {$/;"	s
+__anon7a133c890108	./string.h	/^typedef struct {$/;"	s
 __anond89d94930103	./parse.h	/^typedef enum {$/;"	g
 __anond89d9493020a	./parse.h	/^    union {$/;"	u	struct:Parse_Node
 __anond89d94930308	./parse.h	/^        struct {$/;"	s	union:Parse_Node::__anond89d9493020a
@@ -142,10 +142,10 @@ capacity	./dynamic_array.h	/^    size_t capacity;$/;"	m	struct:__anoneed229fb010
 col	./lex.h	/^    int col;$/;"	m	struct:__anon4e34bb210208	typeref:typename:int
 constant	./lex.h	/^    int constant;$/;"	m	struct:__anon4e34bb210208	typeref:typename:int
 count	./dynamic_array.h	/^    size_t count;$/;"	m	struct:__anoneed229fb0108	typeref:typename:size_t
-count	./string_view.h	/^    int count;$/;"	m	struct:__anon7a133c890108	typeref:typename:int
+count	./string.h	/^    int count;$/;"	m	struct:__anon7a133c890108	typeref:typename:int
 create_array	./dynamic_array.h	/^#define create_array(/;"	d
 create_code_gen	./code_gen.c	/^Assembly_Node * create_code_gen(Parse_Node *parse_node) $/;"	f	typeref:typename:Assembly_Node *
-data	./string_view.h	/^    char *data;$/;"	m	struct:__anon7a133c890108	typeref:typename:char *
+data	./string.h	/^    char *data;$/;"	m	struct:__anon7a133c890108	typeref:typename:char *
 dest	./code_gen.h	/^            Assembly_Node_Operand dest;$/;"	m	struct:Assembly_Node::__anon3ffa3e4c020a::__anon3ffa3e4c0508	typeref:typename:Assembly_Node_Operand
 emmit_code	./code_emmission.c	/^void emmit_code(Assembly_Node *node, String_View path)$/;"	f	typeref:typename:void
 emmit_function	./code_emmission.c	/^void emmit_function(String_View *output, Assembly_Node *node)$/;"	f	typeref:typename:void
@@ -206,24 +206,24 @@ search_instruction	./code_gen.c	/^static void search_instruction(Assembly_Node *
 src	./code_gen.h	/^            Assembly_Node_Operand src ;$/;"	m	struct:Assembly_Node::__anon3ffa3e4c020a::__anon3ffa3e4c0508	typeref:typename:Assembly_Node_Operand
 statement	./parse.h	/^        }statement;$/;"	m	union:Parse_Node::__anond89d9493020a	typeref:struct:Parse_Node::__anond89d9493020a::__anond89d94930508
 statements	./parse.h	/^            Parse_Node *statements;$/;"	m	struct:Parse_Node::__anond89d9493020a::__anond89d94930408	typeref:typename:Parse_Node *
-sv_chop_delim	./string_view.c	/^String_View sv_chop_delim(String_View *sv, char c) $/;"	f	typeref:typename:String_View
-sv_chop_right	./string_view.c	/^void sv_chop_right(String_View *sv, int n)$/;"	f	typeref:typename:void
-sv_chop_type	./string_view.c	/^String_View sv_chop_type(String_View *sv, int (*istype)(int c)) $/;"	f	typeref:typename:String_View
-sv_clone	./string_view.c	/^String_View sv_clone(String_View sv) $/;"	f	typeref:typename:String_View
-sv_create_from_raw	./string_view.c	/^String_View sv_create_from_raw(char *raw) $/;"	f	typeref:typename:String_View
-sv_create_raw	./string_view.c	/^char* sv_create_raw(String_View sv) $/;"	f	typeref:typename:char *
-sv_free	./string_view.c	/^void sv_free(String_View *sv) $/;"	f	typeref:typename:void
-sv_join	./string_view.c	/^String_View sv_join(String_View s1, String_View s2)$/;"	f	typeref:typename:String_View
-sv_join_raw	./string_view.c	/^String_View sv_join_raw (String_View s1, char *raw)$/;"	f	typeref:typename:String_View
-sv_join_raw_sv	./string_view.c	/^String_View sv_join_raw_sv(char *raw, String_View s1)$/;"	f	typeref:typename:String_View
-sv_print	./string_view.c	/^void sv_print(String_View sv)$/;"	f	typeref:typename:void
-sv_read_file	./string_view.c	/^String_View sv_read_file(String_View sv)$/;"	f	typeref:typename:String_View
-sv_read_file_raw	./string_view.c	/^String_View sv_read_file_raw(char *path)$/;"	f	typeref:typename:String_View
-sv_strcmp_raw	./string_view.c	/^int sv_strcmp_raw(String_View  sv, char *s)$/;"	f	typeref:typename:int
-sv_sv_chop_left	./string_view.c	/^void sv_sv_chop_left(String_View *sv, int n)$/;"	f	typeref:typename:void
-sv_trim	./string_view.c	/^void sv_trim(String_View *sv) $/;"	f	typeref:typename:void
-sv_trim_left	./string_view.c	/^void sv_trim_left(String_View *sv) $/;"	f	typeref:typename:void
-sv_trim_right	./string_view.c	/^void sv_trim_right(String_View *sv) $/;"	f	typeref:typename:void
+sv_chop_delim	./string.c	/^String_View sv_chop_delim(String_View *sv, char c) $/;"	f	typeref:typename:String_View
+sv_chop_right	./string.c	/^void sv_chop_right(String_View *sv, int n)$/;"	f	typeref:typename:void
+sv_chop_type	./string.c	/^String_View sv_chop_type(String_View *sv, int (*istype)(int c)) $/;"	f	typeref:typename:String_View
+sv_clone	./string.c	/^String_View sv_clone(String_View sv) $/;"	f	typeref:typename:String_View
+sv_create_from_raw	./string.c	/^String_View sv_create_from_raw(char *raw) $/;"	f	typeref:typename:String_View
+sv_create_raw	./string.c	/^char* sv_create_raw(String_View sv) $/;"	f	typeref:typename:char *
+sv_free	./string.c	/^void sv_free(String_View *sv) $/;"	f	typeref:typename:void
+sv_join	./string.c	/^String_View sv_join(String_View s1, String_View s2)$/;"	f	typeref:typename:String_View
+sv_join_raw	./string.c	/^String_View sv_join_raw (String_View s1, char *raw)$/;"	f	typeref:typename:String_View
+sv_join_raw_sv	./string.c	/^String_View sv_join_raw_sv(char *raw, String_View s1)$/;"	f	typeref:typename:String_View
+sv_print	./string.c	/^void sv_print(String_View sv)$/;"	f	typeref:typename:void
+sv_read_file	./string.c	/^String_View sv_read_file(String_View sv)$/;"	f	typeref:typename:String_View
+sv_read_file_raw	./string.c	/^String_View sv_read_file_raw(char *path)$/;"	f	typeref:typename:String_View
+sv_strcmp_raw	./string.c	/^int sv_strcmp_raw(String_View  sv, char *s)$/;"	f	typeref:typename:int
+sv_sv_chop_left	./string.c	/^void sv_sv_chop_left(String_View *sv, int n)$/;"	f	typeref:typename:void
+sv_trim	./string.c	/^void sv_trim(String_View *sv) $/;"	f	typeref:typename:void
+sv_trim_left	./string.c	/^void sv_trim_left(String_View *sv) $/;"	f	typeref:typename:void
+sv_trim_right	./string.c	/^void sv_trim_right(String_View *sv) $/;"	f	typeref:typename:void
 type	./code_gen.h	/^    Assembly_Node_Type type;$/;"	m	struct:Assembly_Node	typeref:typename:Assembly_Node_Type
 type	./code_gen.h	/^    Assembly_Node_Type type;$/;"	m	struct:Assembly_Node_Operand	typeref:typename:Assembly_Node_Type
 type	./lex.h	/^    Token_Type type;$/;"	m	struct:__anon4e34bb210208	typeref:typename:Token_Type

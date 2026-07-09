@@ -1,8 +1,19 @@
-#include <string.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <assert.h>
+#include <string.h>
 #include <ctype.h>
-#include "string_view.h"
+#include "string.h"
+
+typedef struct {
+    size_t capacity;
+    size_t size;
+    char *data;
+}String;
+
+#define STRING_DEFAULT_CAPACITY 16
+
 
 int sv_strcmp_raw(String_View  sv, char *s)
 {
@@ -55,6 +66,14 @@ void sv_free(String_View *sv)
     sv->count =0;
 }
 
+String_View sv_create_from_int(int x)
+{
+    int buff_size = 32;
+    char buff[32] ;
+    snprintf(buff, buff_size, "%d", x);
+    return sv_create_from_raw(buff);
+}
+
 
 String_View sv_create_from_raw(char *raw) 
 {
@@ -84,7 +103,7 @@ String_View sv_clone(String_View sv)
 
 
 
-void sv_sv_chop_left(String_View *sv, int n)
+void sv_chop_left(String_View *sv, int n)
 {
     if (n > sv->count) 
         n = sv->count;
@@ -117,7 +136,7 @@ String_View sv_chop_delim(String_View *sv, char c)
         return rv;
     }
     String_View rv = *sv;
-    sv_sv_chop_left(sv, sv->count);
+    sv_chop_left(sv, sv->count);
     return rv;
 }
 
@@ -139,7 +158,7 @@ String_View sv_chop_type(String_View *sv, int (*istype)(int c))
         return rv;
     }
     String_View rv = *sv;
-    sv_sv_chop_left(sv, sv->count);
+    sv_chop_left(sv, sv->count);
     return rv;
 
 }
@@ -153,7 +172,7 @@ void sv_trim_left(String_View *sv)
             return;
         }
     }
-    sv_sv_chop_left(sv, sv->count);
+    sv_chop_left(sv, sv->count);
 }
 
 void sv_trim_right(String_View *sv) 
@@ -202,3 +221,113 @@ void sv_trim(String_View *sv)
     sv_trim_left(sv);
     sv_trim_right(sv);
 }
+
+
+void str_resize_capacity(String *s1, size_t cap)
+{
+    s1->data = realloc(s1->data, cap);
+    assert(s1->data);
+    memset(s1->data + s1->size, 0, cap - s1->size);
+    s1->capacity = cap;
+}
+
+void str_append_str(String *s1, String *s2)
+{
+    int total_size = s1->size + s2->size;
+    if (total_size > s1->capacity) {
+        size_t cap = total_size * 2;
+        str_resize_capacity(s1, cap);
+    }
+    memcpy(s1->data + s1->size,  s2->data, s2->size);
+}
+
+String str_join_cstr(String *s1, char *s2)
+{
+    int s2_size = strlen(s2);
+    int size_total = s1->size + s2_size;
+
+    int cap = STRING_DEFAULT_CAPACITY;
+    if (size_total > STRING_DEFAULT_CAPACITY) {
+        cap = size_total * 2;
+    }
+    String rv  = {
+        .capacity = cap,
+        .size = size_total,
+        .data = malloc(cap),
+    };
+
+    memcpy(rv.data, s1->data, s1->size);
+    memcpy(rv.data + s1->size, s2, s2_size);
+    memset(rv.data + rv.size, 0, cap - rv.size);
+    return rv;
+}
+
+String str_join_cstr_str(char *s1, String *s2) 
+{
+    int s1_size = strlen(s1);
+    int size_total = s1_size + s2->size;
+
+    int cap = STRING_DEFAULT_CAPACITY;
+    if (size_total > STRING_DEFAULT_CAPACITY) {
+        cap = size_total * 2;
+    }
+    String rv  = {
+        .capacity = cap,
+        .size = size_total,
+        .data = malloc(cap),
+    };
+
+    memcpy(rv.data, s1, s1_size);
+    memcpy(rv.data + s1_size, s2->data, s2->size);
+    memset(rv.data + rv.size, 0, cap - rv.size);
+    return rv;
+}
+
+String str_join_str(String *s1, String *s2) 
+{
+    int size_total = s1->size + s2->size;
+
+    int cap = STRING_DEFAULT_CAPACITY;
+    if (size_total > STRING_DEFAULT_CAPACITY) {
+        cap = size_total * 2;
+    }
+    String rv  = {
+        .capacity = cap,
+        .size = size_total,
+        .data = malloc(cap),
+    };
+
+    memcpy(rv.data, s1->data, s1->size);
+    memcpy(rv.data + s1->size, s2->data, s2->size);
+    memset(rv.data + rv.size, 0, cap - rv.size);
+    return rv;
+}
+
+String str_create_from_cstr_size(char *s, int size) 
+{
+    int s_len = strlen(s);
+    int cap = STRING_DEFAULT_CAPACITY;
+    if (s_len > STRING_DEFAULT_CAPACITY) {
+        cap = s_len * 2;
+    }
+    String rv = {.capacity = cap,
+                 .size = 0,
+                 .data = malloc(cap)};
+    memset(rv.data, 0, cap);
+    return rv;
+}
+
+String str_create_from_cstr(char *s) 
+{
+    int s_len = strlen(s);
+    int cap = STRING_DEFAULT_CAPACITY;
+    if (s_len > STRING_DEFAULT_CAPACITY) {
+        cap = s_len * 2;
+    }
+    String rv = {.capacity = cap,
+                 .size = 0,
+                 .data = malloc(cap)};
+    memset(rv.data, 0, cap);
+    return rv;
+}
+

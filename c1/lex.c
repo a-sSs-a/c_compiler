@@ -3,7 +3,7 @@
 #include <ctype.h>
 #include "lex.h"
 #include "dynamic_array.h"
-#include "string_view.h"
+#include "string.h"
 
 void print_tokens(Token *tokens) {
     printf("\nTokens Print\n");

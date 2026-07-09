@@ -1,7 +1,7 @@
 #ifndef _LEX_H_
 #define _LEX_H_
 
-#include "string_view.h"
+#include "string.h"
 
 
 typedef enum {

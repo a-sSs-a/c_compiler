@@ -2,7 +2,7 @@
 #define _CODE_GEN_H_
 
 #include "parse.h"
-#include "string_view.h"
+#include "string.h"
 
 typedef enum {
     ASSEMBLY_NODE_TYPE_ERROR,
